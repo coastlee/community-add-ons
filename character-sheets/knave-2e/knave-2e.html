@@ -1,0 +1,128 @@
+<!-- Knave 2e character sheet. This is an original, app-native layout rather
+     than a reproduction of the published character sheet. -->
+<div class="sheet-knave">
+  <header class="sheet-panel identity-panel">
+    <div class="sheet-heading">
+      <div>
+        <p class="eyebrow">Adventurer's ledger</p>
+        <h1>Knave 2e</h1>
+      </div>
+      <p class="sheet-summary">Character, resources, wounds, and carried gear</p>
+    </div>
+
+    <div class="identity-grid">
+      <div class="identity-name">
+        <g-field name="hero_name" label="Character name" />
+      </div>
+      <div class="identity-player">
+        <g-field name="player_name" />
+      </div>
+      <div class="identity-careers">
+        <g-field name="careers" />
+      </div>
+      <div class="identity-level">
+        <g-field name="level" variant="compact" />
+      </div>
+      <div class="identity-xp">
+        <g-field name="experience_points" label="Experience" variant="compact" />
+      </div>
+      <div class="identity-concept">
+        <g-field name="concept" />
+      </div>
+      <div class="identity-progress">
+        <g-if test="level &lt; 10 and level_up_ready == false">
+          <p class="xp-progress">Next level at <strong><g-value name="next_level_xp" /> XP</strong> · <g-value name="xp_to_next_level" /> remaining</p>
+        </g-if>
+        <g-if test="level_up_ready">
+          <p class="level-notice">Level up available — advance to level <g-value name="next_level" /> when advancement is complete.</p>
+        </g-if>
+        <g-if test="level >= 10">
+          <p class="xp-progress">Maximum level reached.</p>
+        </g-if>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet-body">
+    <div class="top-grid">
+      <section class="sheet-panel abilities-panel" aria-label="Abilities">
+        <div class="section-heading">
+          <h2>Abilities</h2>
+          <small>Score</small>
+        </div>
+        <div class="ability-grid">
+          <div class="ability-card"><g-label name="strength" /><g-field name="strength" label="" variant="compact" /></div>
+          <div class="ability-card"><g-label name="dexterity" /><g-field name="dexterity" label="" variant="compact" /></div>
+          <div class="ability-card"><g-label name="constitution" /><g-field name="constitution" label="" variant="compact" /></div>
+          <div class="ability-card"><g-label name="intelligence" /><g-field name="intelligence" label="" variant="compact" /></div>
+          <div class="ability-card"><g-label name="wisdom" /><g-field name="wisdom" label="" variant="compact" /></div>
+          <div class="ability-card"><g-label name="charisma" /><g-field name="charisma" label="" variant="compact" /></div>
+        </div>
+      </section>
+
+      <section class="sheet-panel adventure-panel" aria-label="Adventure resources">
+        <div class="section-heading">
+          <h2>Adventure</h2>
+          <small>Defense and health</small>
+        </div>
+        <div class="resource-grid">
+          <div class="resource-card"><g-field name="armor_class" variant="compact" /></div>
+          <div class="resource-card"><g-field name="armor_points" variant="compact" /></div>
+          <div class="resource-card hp-card"><g-field name="hit_points" variant="compact" /></div>
+          <div class="resource-card hp-card"><g-field name="hit_points_max" variant="compact" /></div>
+        </div>
+        <g-if test="hit_points > hit_points_max">
+          <p class="status-warning">Current HP is above maximum HP.</p>
+        </g-if>
+      </section>
+    </div>
+
+    <section class="sheet-panel capacity-panel" aria-label="Inventory capacity">
+      <div class="section-heading capacity-heading">
+        <div>
+          <h2>Inventory capacity</h2>
+          <small>Base capacity is 10 plus Constitution and active carrier space.</small>
+        </div>
+      </div>
+      <div class="capacity-summary">
+        <div class="capacity-card capacity-total"><span class="stat-label">Capacity</span><g-computed name="inventory_capacity" label="" /></div>
+        <div class="capacity-card"><span class="stat-label">Used</span><g-computed name="slots_used" label="" /></div>
+        <div class="capacity-card capacity-remaining"><span class="stat-label">Remaining</span><g-computed name="slots_remaining" label="" /></div>
+        <div class="capacity-card"><span class="stat-label">Wounds</span><g-computed name="wound_slots" label="" /></div>
+        <div class="capacity-card"><span class="stat-label">From carriers</span><g-computed name="expansion_slots" label="" /></div>
+      </div>
+      <g-if test="slots_used > inventory_capacity">
+        <p class="status-warning">Over capacity: slots remaining is negative.</p>
+      </g-if>
+    </section>
+
+    <section class="sheet-panel inventory-panel" aria-label="Inventory and wounds">
+      <div class="section-heading inventory-heading">
+        <div>
+          <h2>Inventory and wounds</h2>
+          <small>Items may use whole, fractional, or zero slots. Mark wound entries explicitly.</small>
+        </div>
+      </div>
+      <div class="list-frame">
+        <g-field name="inventory" label="" />
+      </div>
+    </section>
+
+    <section class="sheet-panel carriers-panel" aria-label="Carriers and vehicles">
+      <div class="section-heading inventory-heading">
+        <div>
+          <h2>Carriers and vehicles</h2>
+          <small>Only active entries contribute their extra slots.</small>
+        </div>
+      </div>
+      <div class="list-frame">
+        <g-field name="inventory_expansions" label="" />
+      </div>
+    </section>
+
+    <section class="sheet-panel notes-panel" aria-label="Notes">
+      <div class="section-heading"><h2>Notes</h2></div>
+      <g-field name="notes" label="" />
+    </section>
+  </main>
+</div>

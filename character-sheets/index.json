@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-21T05:41:16Z",
+  "generated": "2026-11-26T15:11:11Z",
   "sheets": [
     {
       "id": "basic-fantasy",
@@ -194,6 +194,31 @@
       "description": "An unofficial crawler sheet for the Dungeon Crawler Carl Roleplaying Game: five stats enhanced and unenhanced, health in tenths, evade and damage resistance totals, mana, buffs and attacks, the hotlist and gear slots, skills, inventory, pet and mount, and sponsors, plus a catalog tab that picks races, classes, deities, skills, spells, gear and achievements from an installed content pack. Structure only - bring the rules from your book. Not affiliated with or endorsed by Renegade Game Studios or Matt Dinniman.",
       "author": "hunter-read",
       "homepage": "https://renegadegamestudios.com/dungeon-crawler-carl/"
+    },
+    {
+      "id": "knave-2e",
+      "name": "Knave 2e",
+      "version": "1.0.0",
+      "path": "character-sheets/knave-2e/knave-2e.json",
+      "sha256": "cf5623476ea9f7709749f7f1626ad4de9622fbfbd140c06580879e5fc886aac8",
+      "custom_layout": true,
+      "custom_mobile_layout": true,
+      "field_count": 19,
+      "layout_path": "character-sheets/knave-2e/knave-2e.html",
+      "layout_sha256": "53b4f3ef476c240c3518c961b37b69ae4b0d8afc41f8591d9557682226a2f54d",
+      "styles_path": "character-sheets/knave-2e/knave-2e.css",
+      "styles_sha256": "43a834bc93e44a3a8f035f7d43dd00884cda7d7950ff5faffbe861d58cc6e6aa",
+      "mobile_layout_path": "character-sheets/knave-2e/knave-2e.mobile.html",
+      "mobile_layout_sha256": "cfc7083c2c99077f723f4ff6adca4e900911746acf7e323945af6ff01dbbbf9c",
+      "mobile_styles_path": "character-sheets/knave-2e/knave-2e.mobile.css",
+      "mobile_styles_sha256": "3ccf9cb85cc5b56bb319db9c8cccd54708a5cf3c1365c31d57dcbdb2befc4bad",
+      "system": "Knave: Second Edition",
+      "description": "A simple character sheet for Knave 2e, with abilities, combat resources, advancement, slot-based inventory and wounds, and toggleable carrier capacity.",
+      "author": "coastlee",
+      "homepage": "https://questingbeast.itch.io/knave-second-edition",
+      "license": "Knave 2e Third Party License",
+      "license_url": "https://questingblog.com/knave-2e-creator-kit/",
+      "attribution": "Knave 2e for Grimoire is an independent production of coastlee and is not affiliated with Questing Beast LLC."
     },
     {
       "id": "pathfinder-1e",

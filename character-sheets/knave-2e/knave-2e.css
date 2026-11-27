@@ -1,0 +1,386 @@
+/* Knave 2e: an original adventurer's-ledger layout. All colours come from
+   Grimoire's theme so the sheet remains readable in light and dark modes. */
+
+.sheet-knave {
+  --knave-gap: 16px;
+  --knave-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--knave-gap);
+  max-width: 1400px;
+  margin: 0 auto;
+  color: var(--text);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--knave-gap);
+}
+
+.sheet-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--knave-radius);
+  background: var(--bg-card);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.sheet-heading,
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-heading {
+  border-bottom: 2px solid var(--gold);
+}
+
+.sheet-heading h1,
+.section-heading h2,
+.eyebrow,
+.sheet-summary,
+.status-warning {
+  margin: 0;
+}
+
+.sheet-heading h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.section-heading h2 {
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.stat-label {
+  color: var(--gold);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sheet-summary,
+.section-heading small {
+  color: var(--text-muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.identity-name {
+  grid-column: span 5;
+}
+
+.identity-player {
+  grid-column: span 3;
+}
+
+.identity-careers {
+  grid-column: span 4;
+}
+
+.identity-level,
+.identity-xp {
+  grid-column: span 2;
+}
+
+.identity-concept {
+  grid-column: span 8;
+}
+
+.identity-progress {
+  grid-column: 1 / -1;
+}
+
+.identity-name input {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.xp-progress,
+.level-notice {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.level-notice {
+  border: 2px solid var(--gold);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  gap: var(--knave-gap);
+}
+
+.ability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ability-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ability-card input {
+  min-height: 46px;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.resource-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.resource-card input {
+  min-height: 42px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.capacity-panel {
+  border-left: 4px solid var(--gold);
+}
+
+.capacity-heading {
+  align-items: start;
+}
+
+.capacity-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.capacity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+
+.capacity-card .gc-field-readonly > div {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 23px !important;
+  font-weight: 800;
+}
+
+.capacity-total,
+.capacity-remaining {
+  border-width: 2px;
+  border-color: var(--gold);
+}
+
+.status-warning {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  color: var(--danger);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inventory-panel {
+  border-top: 3px solid var(--gold);
+}
+
+.inventory-heading {
+  align-items: start;
+}
+
+.list-frame {
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.list-frame .gc-list {
+  min-width: 720px;
+}
+
+.carriers-panel .list-frame .gc-list {
+  min-width: 620px;
+}
+
+.notes-panel textarea {
+  min-height: 180px;
+  line-height: 1.55;
+}
+
+.sheet-knave input,
+.sheet-knave textarea,
+.sheet-knave select {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (max-width: 1100px) {
+  .top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity-name {
+    grid-column: span 6;
+  }
+
+  .identity-player,
+  .identity-careers {
+    grid-column: span 3;
+  }
+
+  .identity-concept {
+    grid-column: span 8;
+  }
+
+  .identity-progress {
+    grid-column: 1 / -1;
+  }
+
+  .capacity-summary {
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .identity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .identity-name,
+  .identity-careers,
+  .identity-concept {
+    grid-column: span 2;
+  }
+
+  .identity-player,
+  .identity-level,
+  .identity-xp {
+    grid-column: span 1;
+  }
+
+  .identity-progress {
+    grid-column: 1 / -1;
+  }
+
+  .ability-grid {
+    grid-template-columns: repeat(3, minmax(72px, 1fr));
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capacity-summary {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sheet-knave {
+    gap: 12px;
+  }
+
+  .sheet-body {
+    gap: 12px;
+  }
+
+  .sheet-panel {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .sheet-heading,
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .identity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity-name,
+  .identity-player,
+  .identity-careers,
+  .identity-level,
+  .identity-xp,
+  .identity-concept,
+  .identity-progress {
+    grid-column: span 1;
+  }
+
+  .ability-grid {
+    grid-template-columns: repeat(2, minmax(72px, 1fr));
+  }
+
+  .capacity-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

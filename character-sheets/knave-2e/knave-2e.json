@@ -1,0 +1,311 @@
+{
+  "$schema": "../../schema/character-sheet.schema.json",
+  "id": "knave-2e",
+  "name": "Knave 2e",
+  "version": "1.0.0",
+  "system": "Knave: Second Edition",
+  "description": "A simple character sheet for Knave 2e, with abilities, combat resources, advancement, slot-based inventory and wounds, and toggleable carrier capacity.",
+  "author": "coastlee",
+  "homepage": "https://questingbeast.itch.io/knave-second-edition",
+  "license": "Knave 2e Third Party License",
+  "license_url": "https://questingblog.com/knave-2e-creator-kit/",
+  "attribution": "Knave 2e for Grimoire is an independent production of coastlee and is not affiliated with Questing Beast LLC.",
+  "name_field": "hero_name",
+  "layout_file": "knave-2e.html",
+  "styles_file": "knave-2e.css",
+  "fields": {
+    "hero_name": {
+      "type": "text",
+      "label": "Name"
+    },
+    "player_name": {
+      "type": "text",
+      "label": "Player"
+    },
+    "careers": {
+      "type": "text",
+      "label": "Careers"
+    },
+    "concept": {
+      "type": "textarea",
+      "label": "Concept",
+      "rows": 2
+    },
+    "strength": {
+      "type": "number",
+      "label": "Strength",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "dexterity": {
+      "type": "number",
+      "label": "Dexterity",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "constitution": {
+      "type": "number",
+      "label": "Constitution",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "intelligence": {
+      "type": "number",
+      "label": "Intelligence",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "wisdom": {
+      "type": "number",
+      "label": "Wisdom",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "charisma": {
+      "type": "number",
+      "label": "Charisma",
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    "armor_class": {
+      "type": "number",
+      "label": "Armor Class",
+      "min": 0,
+      "default": 11
+    },
+    "armor_points": {
+      "type": "number",
+      "label": "Armor Points",
+      "min": 0,
+      "default": 0
+    },
+    "level": {
+      "type": "number",
+      "label": "Level",
+      "min": 1,
+      "default": 1
+    },
+    "experience_points": {
+      "type": "number",
+      "label": "Experience Points",
+      "min": 0,
+      "default": 0
+    },
+    "hit_points": {
+      "type": "number",
+      "label": "Current HP",
+      "min": 0,
+      "default": 0
+    },
+    "hit_points_max": {
+      "type": "number",
+      "label": "Maximum HP",
+      "min": 0,
+      "default": 0
+    },
+    "inventory": {
+      "type": "list",
+      "label": "Inventory and Wounds",
+      "add_label": "Add slot",
+      "empty_text": "Add carried items and wounds in slot order.",
+      "columns": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Item or Wound",
+          "flex": 3
+        },
+        {
+          "key": "slots",
+          "type": "number",
+          "label": "Slots",
+          "min": 0,
+          "max": 20,
+          "default": 1,
+          "flex": 1
+        },
+        {
+          "key": "quantity",
+          "type": "number",
+          "label": "Qty.",
+          "min": 0,
+          "default": 1,
+          "flex": 1
+        },
+        {
+          "key": "quality",
+          "type": "number",
+          "label": "Quality",
+          "min": 0,
+          "flex": 1
+        },
+        {
+          "key": "wound",
+          "type": "checkbox",
+          "label": "Wound",
+          "flex": 1
+        },
+        {
+          "key": "notes",
+          "type": "text",
+          "label": "Notes",
+          "flex": 3
+        }
+      ]
+    },
+    "inventory_expansions": {
+      "type": "list",
+      "label": "Carriers and Vehicles",
+      "add_label": "Add carrier or vehicle",
+      "empty_text": "Add mules, horses, wagons, or other storage when acquired.",
+      "columns": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Carrier or Vehicle",
+          "flex": 3
+        },
+        {
+          "key": "slots",
+          "type": "number",
+          "label": "Extra Slots",
+          "min": 0,
+          "default": 0,
+          "flex": 1
+        },
+        {
+          "key": "active",
+          "type": "checkbox",
+          "label": "Active",
+          "default": true,
+          "flex": 1
+        },
+        {
+          "key": "notes",
+          "type": "text",
+          "label": "Notes",
+          "flex": 3
+        }
+      ]
+    },
+    "notes": {
+      "type": "textarea",
+      "label": "Notes",
+      "rows": 6
+    }
+  },
+  "computed": {
+    "next_level": {
+      "formula": "min(max(level + 1, 2), 10)",
+      "label": "Next Level"
+    },
+    "next_level_xp": {
+      "formula": "level <= 1 ? 2000 : (level == 2 ? 4000 : (level == 3 ? 8000 : (level == 4 ? 16000 : (level == 5 ? 32000 : (level == 6 ? 64000 : (level == 7 ? 125000 : (level == 8 ? 250000 : 500000)))))))",
+      "label": "Next Level XP"
+    },
+    "xp_to_next_level": {
+      "formula": "level >= 10 ? 0 : max(next_level_xp - experience_points, 0)",
+      "label": "XP to Next Level"
+    },
+    "level_up_ready": {
+      "formula": "level < 10 and experience_points >= next_level_xp",
+      "label": "Level Up Available"
+    },
+    "expansion_slots": {
+      "formula": "sum_where(inventory_expansions, 'slots', 'active')",
+      "label": "Active Carrier Capacity"
+    },
+    "inventory_capacity": {
+      "formula": "10 + constitution + expansion_slots",
+      "label": "Total Inventory Capacity"
+    },
+    "slots_used": {
+      "formula": "sum_where(inventory, 'slots')",
+      "label": "Slots Used"
+    },
+    "slots_remaining": {
+      "formula": "round(inventory_capacity - slots_used, 2)",
+      "label": "Slots Remaining"
+    },
+    "wound_slots": {
+      "formula": "sum_where(inventory, 'slots', 'wound')",
+      "label": "Wound Slots"
+    }
+  },
+  "layout": [
+    {
+      "title": "Character",
+      "fields": [
+        "hero_name",
+        "player_name",
+        "careers",
+        "concept"
+      ]
+    },
+    {
+      "title": "Abilities",
+      "fields": [
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    },
+    {
+      "title": "Adventure",
+      "fields": [
+        "armor_class",
+        "armor_points",
+        "hit_points",
+        "hit_points_max",
+        "level",
+        "experience_points"
+      ]
+    },
+    {
+      "title": "Carriers and Vehicles",
+      "fields": [
+        "inventory_expansions",
+        "expansion_slots"
+      ]
+    },
+    {
+      "title": "Inventory and Wounds",
+      "fields": [
+        "inventory_capacity",
+        "slots_used",
+        "slots_remaining",
+        "wound_slots",
+        "inventory"
+      ]
+    },
+    {
+      "title": "Notes",
+      "fields": [
+        "notes"
+      ]
+    }
+  ],
+  "validators": [
+    {
+      "rule": "slots_used <= inventory_capacity",
+      "field": "inventory",
+      "severity": "warning",
+      "message": "Inventory and wounds exceed this character's slot capacity."
+    },
+    {
+      "rule": "hit_points <= hit_points_max",
+      "field": "hit_points",
+      "severity": "warning",
+      "message": "Current HP is above maximum HP."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+/* Knave 2e on phones: short tabbed pages, thumb-sized controls, and stacked
+   cards for the wide inventory and vehicle rows. */
+
+.knave-m {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.gc-tablist {
+  flex-wrap: wrap;
+}
+
+.gc-tablist [role=tab] {
+  padding: 10px 8px !important;
+}
+
+.gc-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.knave-m input,
+.knave-m select,
+.knave-m textarea {
+  font-size: 16px !important;
+}
+
+.knave-m input:not([type=checkbox]),
+.knave-m select {
+  min-height: 44px;
+}
+
+.knave-m input[type=checkbox] {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.box {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.box-heading,
+.quiet-notice,
+.level-notice,
+.status-warning {
+  margin: 0;
+}
+
+.box-heading {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tiny {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.line {
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.line input,
+.line textarea {
+  padding: 4px 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.line.name input {
+  font-size: 20px !important;
+  font-weight: 800;
+}
+
+.pair,
+.level-pair,
+.combat-grid,
+.capacity-grid,
+.item-meta,
+.vehicle-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.stat input {
+  font-weight: 800;
+  text-align: center;
+}
+
+.big-input input {
+  color: var(--gold);
+  font-size: 22px !important;
+}
+
+.readout {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.level-notice,
+.quiet-notice,
+.status-warning {
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.level-notice {
+  border: 2px solid var(--gold);
+  background: var(--bg-deep);
+  font-weight: 800;
+}
+
+.quiet-notice {
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.status-warning {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ability {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.ability-name {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.ability input {
+  font-size: 20px !important;
+  font-weight: 800;
+  text-align: center;
+}
+
+.capacity-box {
+  border-left: 4px solid var(--gold);
+}
+
+.capacity-stat {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.capacity-stat strong {
+  font-size: 21px;
+}
+
+.carrier-space {
+  grid-column: 1 / -1;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-heading small {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-card {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-name input {
+  font-weight: 800;
+}
+
+.item-meta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vehicle-meta {
+  align-items: end;
+}
+
+.toggle {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.manager {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.manager summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.inventory-table .gc-list {
+  min-width: 720px;
+}
+
+.vehicle-table .gc-list {
+  min-width: 620px;
+}
+
+.notes-box textarea {
+  min-height: 320px;
+  line-height: 1.55;
+}

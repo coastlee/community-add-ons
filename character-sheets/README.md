@@ -20,6 +20,7 @@ every field type, formula function, layout directive, HTML tag and CSS property
 | [`traveller-2e`](traveller-2e/) | Traveller (Mongoose 2nd Edition) | Traveller Fair Use Policy | Custom, after J. Brannen's spreadsheet, plus a phone layout | |
 | [`cosmere-rpg`](cosmere-rpg/) | Cosmere RPG | Cosmere RPG Fan Content Policy | Custom, plus a phone layout | |
 | [`dungeon-crawler-carl`](dungeon-crawler-carl/) | Dungeon Crawler Carl | - | Custom, after the printed sheet, plus a phone layout | |
+| [`knave-2e`](knave-2e/) | Knave: Second Edition | Knave 2e Third Party License | Default | |
 | [`cairn`](cairn/) | Cairn | CC BY-SA 4.0 | Default, plus a phone layout | |
 | [`basic-fantasy`](basic-fantasy/) | Basic Fantasy RPG | CC BY-SA 4.0 | Default, plus a phone layout | |
 

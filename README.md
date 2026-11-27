@@ -120,6 +120,7 @@ can use.
 | [Traveller](character-sheets/traveller-2e/) | Traveller (Mongoose 2nd Edition) | Traveller Fair Use Policy | Custom, plus a phone layout |
 | [Cosmere RPG](character-sheets/cosmere-rpg/) | Cosmere RPG | Cosmere RPG Fan Content Policy | Custom, plus a phone layout |
 | [Dungeon Crawler Carl](character-sheets/dungeon-crawler-carl/) | Dungeon Crawler Carl | - | Custom, plus a phone layout |
+| [Knave 2e](character-sheets/knave-2e/) | Knave: Second Edition | Knave 2e Third Party License | Default |
 | [Cairn](character-sheets/cairn/) | Cairn | CC BY-SA 4.0 | Default, plus a phone layout |
 | [Basic Fantasy](character-sheets/basic-fantasy/) | Basic Fantasy RPG | CC BY-SA 4.0 | Default, plus a phone layout |
 

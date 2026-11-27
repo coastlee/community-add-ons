@@ -1,0 +1,143 @@
+<!-- Knave 2e on a phone. Four short pages keep play-facing controls close at
+     hand while preserving the native list editor for row management. -->
+<div class="knave-m">
+<g-tabs>
+
+<g-tab title="Main">
+
+  <section class="box identity-box">
+    <div class="line name"><g-field name="hero_name" label="" /><span class="tiny">Character name</span></div>
+    <div class="pair">
+      <div class="line"><g-field name="player_name" label="" /><span class="tiny">Player</span></div>
+      <div class="line"><g-field name="careers" label="" /><span class="tiny">Careers</span></div>
+    </div>
+    <div class="line"><g-field name="concept" label="" /><span class="tiny">Concept</span></div>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Advancement</h3>
+    <div class="level-pair">
+      <div class="stat"><span class="tiny">Level</span><g-field name="level" label="" variant="compact" /></div>
+      <div class="stat"><span class="tiny">Experience</span><g-field name="experience_points" label="" variant="compact" /></div>
+    </div>
+    <g-if test="level &lt; 10 and level_up_ready == false">
+      <div class="readout"><span class="tiny">Next level</span><span><g-value name="next_level_xp" /> XP</span></div>
+      <div class="readout"><span class="tiny">Remaining</span><span><g-value name="xp_to_next_level" /> XP</span></div>
+    </g-if>
+    <g-if test="level_up_ready">
+      <p class="level-notice">Level up available — advance to level <g-value name="next_level" /> when advancement is complete.</p>
+    </g-if>
+    <g-if test="level >= 10">
+      <p class="quiet-notice">Maximum level reached.</p>
+    </g-if>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Adventure</h3>
+    <div class="combat-grid">
+      <div class="stat"><span class="tiny">Armor Class</span><g-field name="armor_class" label="" variant="compact" /></div>
+      <div class="stat"><span class="tiny">Armor Points</span><g-field name="armor_points" label="" variant="compact" /></div>
+      <div class="stat big-input"><span class="tiny">Current HP</span><g-field name="hit_points" label="" variant="compact" /></div>
+      <div class="stat"><span class="tiny">Maximum HP</span><g-field name="hit_points_max" label="" variant="compact" /></div>
+    </div>
+    <g-if test="hit_points > hit_points_max">
+      <p class="status-warning">Current HP is above maximum HP.</p>
+    </g-if>
+  </section>
+
+  <section class="box">
+    <h3 class="box-heading">Abilities</h3>
+    <div class="abilities">
+      <div class="ability"><span class="ability-name">STR</span><g-field name="strength" label="" variant="compact" /></div>
+      <div class="ability"><span class="ability-name">DEX</span><g-field name="dexterity" label="" variant="compact" /></div>
+      <div class="ability"><span class="ability-name">CON</span><g-field name="constitution" label="" variant="compact" /></div>
+      <div class="ability"><span class="ability-name">INT</span><g-field name="intelligence" label="" variant="compact" /></div>
+      <div class="ability"><span class="ability-name">WIS</span><g-field name="wisdom" label="" variant="compact" /></div>
+      <div class="ability"><span class="ability-name">CHA</span><g-field name="charisma" label="" variant="compact" /></div>
+    </div>
+  </section>
+
+</g-tab>
+
+<g-tab title="Gear">
+
+  <section class="box capacity-box">
+    <h3 class="box-heading">Inventory capacity</h3>
+    <div class="capacity-grid">
+      <div class="capacity-stat"><span class="tiny">Capacity</span><strong><g-value name="inventory_capacity" /></strong></div>
+      <div class="capacity-stat"><span class="tiny">Used</span><strong><g-value name="slots_used" /></strong></div>
+      <div class="capacity-stat"><span class="tiny">Remaining</span><strong><g-value name="slots_remaining" /></strong></div>
+      <div class="capacity-stat"><span class="tiny">Wounds</span><strong><g-value name="wound_slots" /></strong></div>
+      <div class="capacity-stat carrier-space"><span class="tiny">From carriers</span><strong><g-value name="expansion_slots" /></strong></div>
+    </div>
+    <g-if test="slots_used > inventory_capacity">
+      <p class="status-warning">Over capacity: slots remaining is negative.</p>
+    </g-if>
+  </section>
+
+  <section class="box">
+    <div class="section-heading">
+      <h3 class="box-heading">Inventory and wounds</h3>
+      <small>Tap a value to edit it.</small>
+    </div>
+    <div class="card-list">
+      <g-repeat over="inventory">
+        <article class="item-card">
+          <div class="line item-name"><g-field name="name" label="" /><span class="tiny">Item or wound</span></div>
+          <div class="item-meta">
+            <div class="stat"><span class="tiny">Slots</span><g-field name="slots" label="" variant="compact" /></div>
+            <div class="stat"><span class="tiny">Qty.</span><g-field name="quantity" label="" variant="compact" /></div>
+            <div class="stat"><span class="tiny">Quality</span><g-field name="quality" label="" variant="compact" /></div>
+          </div>
+          <label class="toggle"><g-field name="wound" label="" />Wound</label>
+          <div class="line"><g-field name="notes" label="" /><span class="tiny">Notes</span></div>
+        </article>
+      </g-repeat>
+    </div>
+    <details class="manager">
+      <summary>Add, reorder, or remove inventory rows</summary>
+      <div class="table-scroll inventory-table"><g-field name="inventory" label="" /></div>
+    </details>
+  </section>
+
+</g-tab>
+
+<g-tab title="Vehicles">
+
+  <section class="box">
+    <div class="section-heading">
+      <h3 class="box-heading">Carriers and vehicles</h3>
+      <small>Active entries add capacity.</small>
+    </div>
+    <div class="card-list">
+      <g-repeat over="inventory_expansions">
+        <article class="item-card vehicle-card">
+          <div class="line item-name"><g-field name="name" label="" /><span class="tiny">Carrier or vehicle</span></div>
+          <div class="vehicle-meta">
+            <div class="stat"><span class="tiny">Extra slots</span><g-field name="slots" label="" variant="compact" /></div>
+            <label class="toggle"><g-field name="active" label="" />Active</label>
+          </div>
+          <div class="line"><g-field name="notes" label="" /><span class="tiny">Notes</span></div>
+        </article>
+      </g-repeat>
+    </div>
+    <details class="manager">
+      <summary>Add, reorder, or remove vehicle rows</summary>
+      <div class="table-scroll vehicle-table"><g-field name="inventory_expansions" label="" /></div>
+    </details>
+  </section>
+
+  <section class="box">
+    <div class="readout"><span class="tiny">Active carrier capacity</span><strong><g-value name="expansion_slots" /></strong></div>
+  </section>
+
+</g-tab>
+
+<g-tab title="Notes">
+
+  <section class="box notes-box"><g-field name="notes" label="" /></section>
+
+</g-tab>
+
+</g-tabs>
+</div>
